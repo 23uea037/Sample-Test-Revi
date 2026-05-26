@@ -1,0 +1,85 @@
+<html>
+<head>
+<title>Enhanced Form</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<style>
+body {
+font-family: Arial, sans-serif;
+max-width: 600px;
+margin: 20px auto;
+}
+.form-container {
+border: 1px solid #ddd;
+padding: 20px;
+border-radius: 8px;
+box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+}
+input, select, textarea {
+width: 100%;
+padding: 8px;
+margin: 10px 0;
+border: 1px solid #ccc;
+border-radius: 4px;
+}
+button {
+background: blue;
+color: white;
+padding: 10px;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+}
+button:hover {
+
+background: darkblue;
+}
+.response-container {
+margin-top: 20px;
+padding: 10px;
+background: #f4f4f4;
+border-radius: 5px;
+}
+</style>
+</head>
+<body ng-app="googleFormsApp" ng-controller="FormsController">
+<div class="form-container">
+<h2>Job Form</h2>
+<form ng-submit="submitForm()">
+<label>Full Name:</label>
+<input type="text" ng-model="user.name" placeholder="Enter your full name" required>
+<label>Contact Email:</label>
+<input type="email" ng-model="user.email" placeholder="Enter your email" required>
+<label>Job Role:</label>
+<select ng-model="user.language">
+<option value="Developer">Developer</option>
+<option value="Data Scientist">Data Scientist</option>
+<option value="Project Manager">Project Manager</option>
+<option value="Designer">Designer</option>
+</select>
+<label>Qualification:</label>
+<textarea ng-model="user.feedback" rows="4" placeholder="Enter your qualification"></textarea>
+<button type="submit">Submit Response</button>
+</form>
+</div>
+
+<div class="response-container" ng-if="submitted">
+<h3>Submitted Information:</h3>
+<p><strong>Full Name:</strong> {{submittedUser.name}}</p>
+
+<p><strong>Contact Email:</strong> {{submittedUser.email}}</p>
+<p><strong>Job Role:</strong> {{submittedUser.language}}</p>
+<p><strong>Qualification:</strong> {{submittedUser.feedback}}</p>
+</div>
+<script>
+var app = angular.module('googleFormsApp', []);
+app.controller('FormsController', function($scope) {
+$scope.user = {};
+$scope.submitted = false;
+$scope.submitForm = function() {
+$scope.submittedUser = angular.copy($scope.user);
+$scope.submitted = true;
+};
+});
+</script>
+</body>
+</html>
